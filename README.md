@@ -1,7 +1,7 @@
 # RiceVision: Rice Variety Classification System
 ### Deep Learning-Based Rice Grain Image Classification with Grad-CAM
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](_LINK_STREAMLIT_)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ricevision-faradita.streamlit.app/)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/)
 [![TensorFlow 2.21](https://img.shields.io/badge/TensorFlow-2.21-orange.svg)](https://www.tensorflow.org/)
 [![Streamlit 1.59](https://img.shields.io/badge/Streamlit-1.59-FF4B4B.svg)](https://streamlit.io/)
@@ -598,7 +598,7 @@ pdm run error-analysis  # analisis kesalahan & keyakinan
 ## Live Demo
 
 ### Coba Sekarang
-Akses live demo di: **[RiceVision Lab](_LINK_STREAMLIT_)**
+Akses live demo di: **[RiceVision Lab](https://ricevision-faradita.streamlit.app/)**
 
 ### Fitur Demo:
 - Kedua model tersedia, termasuk mode bandingkan berdampingan
@@ -747,7 +747,7 @@ UAP_ML_2023-074_Faradita-Bilbiana-E.S/
 ## Kontak
 
 ### Link Proyek
-- **Live Demo**: [Streamlit Cloud](_LINK_STREAMLIT_)
+- **Live Demo**: [Streamlit Cloud](https://ricevision-faradita.streamlit.app/)
 - **Repository**: [GitHub](https://github.com/FaraditaBilbianaEkaSaputeri/UAP_ML_2023-074_Faradita-Bilbiana-E.S)
 - **Dataset**: [Kaggle](https://www.kaggle.com/datasets/muratkokludataset/rice-image-dataset)
 
