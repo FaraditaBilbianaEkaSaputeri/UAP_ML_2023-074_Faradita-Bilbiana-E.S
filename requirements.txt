@@ -1,6 +1,8 @@
 # Dependensi untuk menjalankan web app (dipakai juga oleh Streamlit Community Cloud)
+# tensorflow-cpu: versi tanpa GPU, ukuran instalasi lebih kecil (server Streamlit tidak punya GPU)
 streamlit==1.59.1
-tensorflow==2.21.0
+tensorflow-cpu==2.21.0; python_version < "3.14"
+tensorflow-cpu==2.22.1; python_version >= "3.14"
 keras==3.15.1
 numpy==2.5.1
 pandas==3.0.3
