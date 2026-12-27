@@ -182,6 +182,22 @@ def sample_uri(cls: str, idx: int = 1, size: int = 160):
     return "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def show_image(im: Image.Image, max_side: int = 480):
+    """Tampilkan citra sebagai data URI (base64) langsung di halaman.
+
+    Tidak memakai st.image karena di Streamlit Community Cloud URL media-nya
+    (/media/...) bisa kedaluwarsa sehingga gambar tampil rusak.
+    """
+    im = im.convert("RGB")
+    if max(im.size) > max_side:
+        im = im.copy()
+        im.thumbnail((max_side, max_side))
+    buf = io.BytesIO()
+    im.save(buf, format="PNG")
+    uri = "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
+    st.markdown(f'<img class="pimg" src="{uri}">', unsafe_allow_html=True)
+
+
 def grains_strip(height=96, classes=CLASSES):
     out = []
     for i, cls in enumerate(classes):
@@ -313,6 +329,8 @@ h1, h2, h3, h4 { font-family: 'Fredoka', 'Nunito', sans-serif !important; letter
 [data-testid="stMetricValue"] { color: %INK%; font-family: 'Fredoka'; }
 [data-testid="stFileUploaderDropzone"] { border-radius: 18px; border: 2px dashed %INK%; background: white; }
 [data-testid="stImage"] img { border-radius: 14px; border: 2.5px solid %INK%; }
+img.pimg { width: 100% !important; max-width: 100% !important; height: auto !important; padding: 0 !important;
+  object-fit: cover; display: block; background: #000; border-radius: 14px; border: 2.5px solid %INK%; }
 </style>
 """
 for k, v in dict(INK=INK, CREAM=CREAM, SIDE=SIDE, LEAF=LEAF, GOLD=GOLD, FIELD=FIELD, SAGE=SAGE,
@@ -525,7 +543,7 @@ if page == P_PRED:
             cam_in = st.camera_input("Foto butir beras")
             img = Image.open(cam_in).convert("RGB") if cam_in else None
         if img is not None:
-            st.image(img, width="stretch")
+            show_image(img)
             if true_label:
                 st.markdown(f'<div class="thumb-cap">Label asli: {true_label}</div>', unsafe_allow_html=True)
         alpha = st.slider("Transparansi heatmap Grad-CAM", 0.1, 0.9, 0.45, 0.05)
@@ -575,7 +593,7 @@ if page == P_PRED:
                 panels.append((f"Overlay {MODEL_LABELS[k]}", overlay))
             for col, (cap, im) in zip(st.columns(len(panels)), panels):
                 with col:
-                    st.image(im, width="stretch")
+                    show_image(im)
                     st.markdown(f'<div class="thumb-cap">{cap}</div>', unsafe_allow_html=True)
             st.write("")
             note("info", "Merah = area yang paling memengaruhi keputusan model, biru = hampir tidak berpengaruh. "
@@ -627,7 +645,7 @@ if page == P_BATCH:
         gcols = st.columns(5)
         for i, ((name, im), row) in enumerate(zip(items, df.itertuples(index=False))):
             with gcols[i % 5]:
-                st.image(im, width="stretch")
+                show_image(im)
                 st.markdown(f'<div class="thumb-cap" style="color:{INK}">{row.Prediksi} '
                             f'({row[2]:.1f}%)</div>', unsafe_allow_html=True)
 
