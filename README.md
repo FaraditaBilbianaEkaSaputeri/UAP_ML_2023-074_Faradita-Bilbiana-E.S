@@ -490,8 +490,8 @@ dan grafik interaktif Plotly.
 
 ### Langkah 1: Clone Repository
 ```bash
-git clone https://github.com/FaraditaBilbianaEkaSaputeri/UAP_ML_2023-074_FaraditaBilbianaEkaSaputeri.git
-cd UAP_ML_2023-074_FaraditaBilbianaEkaSaputeri
+git clone https://github.com/FaraditaBilbianaEkaSaputeri/UAP_ML_2023-074_Faradita-Bilbiana-E.S.git
+cd UAP_ML_2023-074_Faradita-Bilbiana-E.S
 ```
 
 ### Langkah 2: Install Dependensi
@@ -616,7 +616,7 @@ cukup dekat, agar mirip dengan data latih.
 
 ## Struktur Proyek
 ```
-UAP_ML_2023-074_FaraditaBilbianaEkaSaputeri/
+UAP_ML_2023-074_Faradita-Bilbiana-E.S/
 │
 ├── .devcontainer/                    # Konfigurasi GitHub Codespaces / Dev Container
 ├── .streamlit/config.toml            # Tema web app (hijau pertanian)
@@ -748,7 +748,7 @@ UAP_ML_2023-074_FaraditaBilbianaEkaSaputeri/
 
 ### Link Proyek
 - **Live Demo**: [Streamlit Cloud](_LINK_STREAMLIT_)
-- **Repository**: [GitHub](https://github.com/FaraditaBilbianaEkaSaputeri/UAP_ML_2023-074_FaraditaBilbianaEkaSaputeri)
+- **Repository**: [GitHub](https://github.com/FaraditaBilbianaEkaSaputeri/UAP_ML_2023-074_Faradita-Bilbiana-E.S)
 - **Dataset**: [Kaggle](https://www.kaggle.com/datasets/muratkokludataset/rice-image-dataset)
 
 ### GitHub
